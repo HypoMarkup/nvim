@@ -2,7 +2,17 @@ return {
   "kylechui/nvim-surround",
   version = "*", 
   event = "VeryLazy",
-  opts = {}, 
+  opts = {    
+    surrounds = {
+      q = { add = { '"', '"' } }, -- dsq and csq still work like usual catching " and '
+      Q = { add = { "'", "'" } }, 
+    },
+  }, 
+  config = function(_, opts)
+    require("nvim-surround").setup(opts)
+    -- free up ys + s for flash, ys_ works instead of yss
+    vim.keymap.del("n", "yss")
+  end,
 }
 
 --       which key doesnt like this plugin so use this
